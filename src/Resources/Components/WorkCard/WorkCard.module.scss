@@ -24,26 +24,109 @@
     width: 55em;
     margin-top: 1em;
 
-    .title {
-        font-weight: 600;
-        font-size: 1.5rem;
-        color: var(--menu-items-selected);
-        margin: 0;
+    .type {
+        text-transform: uppercase;
+        font-size: smaller;
+        font-weight: bold;
+        color: #3f85e1;
     }
 
-    desc {
-        color: var(--menu-items-primary);
-        font-weight: 500;
+    .heading {
+        display: flex;
+        justify-content: space-between;
+        // border: 1px solid red;
+
+        .title {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--menu-items-selected);
+            margin: 0;
+            padding-block: 8px;
+        }
+
+        .metric {
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.5em;
+
+            p {
+                margin: 0
+            }
+
+            .value {
+                color: #3f85e1;
+                font-size: 1.5rem;
+                font-weight: 700;
+            }
+
+            .what {
+                color: var(--menu-items-primary);
+                font-size: small;
+            }
+        }
+    }
+
+
+    .desc {
+        font-weight: 400;
         font-family: "Work Sans", sans-serif;
         font-style: medium;
+        font-size: 1.2em;
     }
 
+}
+
+.caseStudyBtn {
+    background-color: transparent;
+    border: none;
+    padding: 0.5em 0;
+    font-size: 0.8em;
+    cursor: pointer;
+    font-weight: bolder;
+    border-bottom: 1px solid var(--text-color);
+    transition: 0.2s ease-in-out;
+    color: var(--text-color);
+
+    &:hover {
+        color: #3f85e1;
+        border-bottom: 1px solid #3f85e1;
+    }
 }
 
 @media only screen and (min-width: 300px) and (max-width: 600px) {
     .workCard_container {
         // border: 1px solid red;
     }
+
+    .heading {
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    .type{
+        font-size: small !important;
+    }
+
+    .metric {
+        width: fit-content;
+        gap: 0em !important;
+        .value {
+            width: 100%;
+            font-size: larger !important;
+            margin: 0;
+
+        }
+
+        .what {
+            margin: 0;
+            width: 100%;
+
+            // text-align: left;
+        }
+    }
+
     .workHead {
         width: 100%;
 
