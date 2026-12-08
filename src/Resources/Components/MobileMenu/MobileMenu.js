@@ -1,6 +1,5 @@
 import React from 'react'
 import styles from './MobileMenu.module.scss'
-import { CircleX } from 'lucide-react';
 import { X } from 'lucide-react';
 import { menuItems } from '../../MainView/MainView';
 import me from "../../../assets/image/me.jpg";
@@ -13,10 +12,6 @@ function MobileMenu({ closeMenu }) {
     const navigate = useNavigate();
     const location = useLocation()
 
-    const onMenuItemClick = (path) => {
-        navigate(path);
-        closeMenu();
-    }
 
     return (
         <div className={styles.MobileMenu}>
@@ -33,7 +28,7 @@ function MobileMenu({ closeMenu }) {
                     menuItems.map((menuItem) => (
                         <button
                             key={menuItem.name}
-                            onClick={() => { onMenuItemClick(menuItem.path) }}
+                            onClick={() => { menuItem.path ? navigate(menuItem.path) : window.open(menuItem.navigate, '_blank') }}
                             style={{ color: location.pathname === menuItem.path ? 'var(----menu-items-selected)' : '' }}
 
                         >

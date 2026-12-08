@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import styles from "./AboutView.module.scss"
 
 import me from "../../assets/image/me.jpg";
@@ -12,16 +12,9 @@ import PillCard from '../Components/PillCard/PillCard';
 import TimeLine from '../Components/TimeLine/TimeLine';
 import NowCard from '../Components/NowCard/NowCard';
 
-//images
-import nodeIcon from "../../assets/icons/original node.png";
-import reactIcon from "../../assets/icons/original react.png";
-import pyIcon from "../../assets/icons/original python.png";
-import figIcon from "../../assets/icons/original figma.png";
-import goIcon from "../../assets/icons/go.png"
-import flutterIcon from "../../assets/icons/flutterLogo.png";
+
 
 //icons
-import BulletPoint from "../Components/BulletPoint/BulletPoint";
 import cook from "../../assets/icons/cooking.png"
 import reno from "../../assets/icons/Renovations.png"
 import soft from "../../assets/icons/software.png"
@@ -34,20 +27,22 @@ import build from "../../assets/icons/build.png"
 import { Menu } from 'lucide-react';
 
 // Project Data
-import TaskManagerImg from "../../assets/screenshots/TaskManagerThumbnail.png"
-import PillAngelImg from "../../assets/screenshots/PillAngelThumbnail.png"
 import Footer from "../Components/Footer/Footer";
 
-export const menuItems = [
+const menuItems = [
     { name: 'Home', path: '/home' },
     { name: 'About', path: '/about' },
-    { name: 'Resume', navigate: 'https://docs.google.com/document/d/1KrtrsKs81BOYyYQ4hHK8AhTak1TIKttWZYO3wL8rEAk/edit?usp=sharing' },
+    { name: 'Resume', navigate: 'https://drive.google.com/file/d/1UCklWQh1DgLuARR_rEYAs17ez-9YDDDJ/view?usp=sharing' },
 ];
 
 function AboutView() {
     const navigate = useNavigate();
     const location = useLocation()
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
 
     const interests = [
         {
@@ -149,7 +144,7 @@ function AboutView() {
                 <ThemeToggle />
             </header>
             {/* header mobile view */}
-            <header2>
+            <div className={styles.header2}>
                 <button onClick={() => { setIsMobileMenuOpen(true) }}>
                     <Menu />
                 </button>
@@ -157,7 +152,7 @@ function AboutView() {
                     <img src={me} alt="me icon" />
                 </div>
                 {isMobileMenuOpen && <MobileMenu closeMenu={() => { setIsMobileMenuOpen(false) }} />}
-            </header2>
+            </div>
 
 
 

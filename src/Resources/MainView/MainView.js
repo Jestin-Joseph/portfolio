@@ -2,14 +2,12 @@ import styles from "./MainView.module.scss";
 import me from "../../assets/image/me.jpg";
 import { ThemeToggle } from "../ThemeSettings/ThemeToggle";
 import { useNavigate, useLocation } from 'react-router-dom';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 //components
 import WorkCard from "../Components/WorkCard/WorkCard";
-// import ContactForm from "../Components/ContactForm/ContactForm";
 import MobileMenu from "../Components/MobileMenu/MobileMenu";
 import SkillItem from "../Components/SkillsContainer/SkillsContainer";
-
 
 //images
 import nodeIcon from "../../assets/icons/original node.png";
@@ -24,21 +22,23 @@ import BulletPoint from "../Components/BulletPoint/BulletPoint";
 import { Menu } from 'lucide-react';
 
 // Project Data
-import TaskManagerImg from "../../assets/screenshots/TaskManagerThumbnail.png"
-import PillAngelImg from "../../assets/screenshots/PillAngelThumbnail.png"
+import { projects } from "../Data/projects"
 import Footer from "../Components/Footer/Footer";
 
 export const menuItems = [
     { name: 'Home', path: '/home' },
     { name: 'About', path: '/about' },
-    { name: 'Resume', navigate: 'https://docs.google.com/document/d/1KrtrsKs81BOYyYQ4hHK8AhTak1TIKttWZYO3wL8rEAk/edit?usp=sharing' },
+    { name: 'Resume', navigate: 'https://drive.google.com/file/d/1UCklWQh1DgLuARR_rEYAs17ez-9YDDDJ/view?usp=sharing ' },
 ];
 
 function MainView() {
     const navigate = useNavigate();
     const location = useLocation()
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
+    
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
 
     return (
         <div className={styles.MainView_container}>
@@ -65,7 +65,7 @@ function MainView() {
                 <ThemeToggle />
             </header>
             {/* header mobile view */}
-            <header2>
+            <div className={styles.header2}>
                 <button onClick={() => { setIsMobileMenuOpen(true) }}>
                     <Menu />
                 </button>
@@ -73,7 +73,7 @@ function MainView() {
                     <img src={me} alt="me icon" />
                 </div>
                 {isMobileMenuOpen && <MobileMenu closeMenu={() => { setIsMobileMenuOpen(false) }} />}
-            </header2>
+            </div>
             {/* intro section - pic and intro paragraph */}
             <div className={styles.intro_container}>
                 <div className={styles.intro_para}>
@@ -81,7 +81,7 @@ function MainView() {
                         <span> Hello, </span>
                         <span>I'm Jestin Joseph</span></p>
                     <p className={styles.about_container}>A passionate Software Engineer from India, currently based in Chicago, Illinois. I Specialize in building scalable
-                        <strong>web applications</strong> and crafting clean, <strong>efficient code</strong>. With a strong foundation in
+                        <strong> web applications</strong> and crafting clean, <strong>efficient code</strong>. With a strong foundation in
                         <strong> full-stack development</strong> and a keen interest in solving real-world problems through technology, I love
                         turning ideas into impactful digital experiences.
                     </p>
@@ -140,20 +140,26 @@ function MainView() {
             <div className={styles.projects_container}>
                 <div className={styles.projects_heading}>
                     <BulletPoint />
-                    <p>Projects</p>
+                    <p>Selected Works</p>
                 </div>
 
                 <div className={styles.projects_item_containter}>
-                    <WorkCard
-                        thumbnail={PillAngelImg}
-                        title="Pill Angel – Smart Medication Companion"
-                        desc="Pill Angel is a full-stack healthcare application designed to help patients and caregivers better understand and organize medications. Users can upload prescriptions, simplify dosage instructions into plain language, track medications, and stay on top of daily schedules through an intuitive and accessible interface."
-                    />
-                    <WorkCard
-                        thumbnail={TaskManagerImg}
-                        title="TaskIt - Task Management Application"
-                        desc="TaskIT is a task management web application that helps users organize their work by creating and prioritizing tasks, pinning important ones, and categorizing them."
-                    />
+                    {
+                        projects.map((p, i) => {
+                            return (
+                                <WorkCard
+                                    key={p.id}
+                                    thumbnail={p.thumbnail}
+                                    type={p.type}
+                                    metric={p.metric}
+                                    title={p.title}
+                                    desc={p.desc}
+                                    caseStudy={p.caseStudy}
+                                />
+                            )
+                        })
+                    }
+
 
                 </div>
             </div>

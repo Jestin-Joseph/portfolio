@@ -1,0 +1,94 @@
+.CaseStudyCard_container {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+
+    background-color: rgba(0, 0, 0, 0.6);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .CaseStudyCard_content {
+        width: 90%;
+        max-width: 900px;
+        max-height: 85dvh;
+
+        background-color: var(--background-color);
+        border-radius: 2px;
+        padding: 3em;
+        box-sizing: border-box;
+
+        overflow-y: auto;
+        border: 0.2px solid var(--menu-items-primary);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .caseStudy_cardCloseBtn{
+        border: none;
+        justify-self: flex-end;
+        width: fit-content;
+        margin-left: auto;
+        margin-right: 0;
+        background-color: transparent;
+        cursor: pointer;
+        color: var(--menu-items-selected);
+        
+    }
+
+    .caseStudy_cardTitle{
+        font-size: 2em;
+        font-weight: 800;
+        font-family: "Fraunces", serif;
+        margin-top: 0;
+        color: var(--text-color);
+    }
+
+    .caseStudy_cardSubTitle{
+        text-transform: uppercase;
+        font-size: smaller;
+        color: var(--menu-items-primary);
+    }
+
+    .caseStudy_details {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 30px;
+
+        .caseStudy_detailsItem {
+            // border: 1px solid red;
+            border-top: 0.5px solid var(--menu-items-primary);
+            padding-top: 1em;
+            // border: 1px solid red;
+            display: flex;
+            flex-direction: column;
+            .caseStudy_detailsTitle{
+                text-transform: uppercase;
+                font-weight: bold;
+                font-size: small;
+            }
+            .caseStudy_detailsDesc{
+
+                color: var(--menu-items-primary);
+            }
+        }
+    }
+
+}
+
+@media only screen and (min-width: 300px) and (max-width: 600px) {
+    .CaseStudyCard_container{
+
+    }
+
+    .caseStudy_cardSubTitle{
+        font-size: x-small !important;
+        font-weight: 500;
+    }
+    .caseStudy_details{
+        display: flex !important;
+        flex-direction: column;
+    }
+}
